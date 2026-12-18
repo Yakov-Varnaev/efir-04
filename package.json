@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.tsx --bundle --jsx=automatic --minify --legal-comments=inline --outfile=docs/game.js"
+    "build": "node build.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

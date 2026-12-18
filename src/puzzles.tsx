@@ -1,6 +1,6 @@
 import {useState,useRef,useEffect} from "react";
 import {Play, Square as Stop, Delete, RotateCcw, Headphones, BookOpen} from "lucide-react";
-import {stations,alphabet,morse} from "./data";
+import {message,alphabet,morse} from "./data";
 import {rows,unlock} from "./logic";
 
 type Props={win:(answer:string)=>void; sound:boolean};
@@ -117,7 +117,6 @@ export function Morse({win,sound,reference}:Props&{reference:()=>void}){
   const [value,enter]=useState("");
   const [error,warn]=useState("");
   const {play,playing,issue}=usePlayer(sound);
-  const message=stations[0].message;
   function listen(){
     let time=0;
     const pulses:[number,number,number][]=[];
