@@ -187,7 +187,7 @@ function Game(){
 }
 
 import {Music,Morse,Lock} from "./puzzles";
-import {reveal} from "./radio";
+import {reveal,expandLink} from "./radio";
 
 const stages=[
   {title:"Подбери мелодию",task:"Послушай запись и повтори шесть нот на клавишах в том же порядке.",
@@ -292,10 +292,26 @@ function Quest({token}:{token:string}){
   </div>
 }
 const root=createRoot(document.getElementById("root")!);
-function render(){
+let currentRequest=0;
+async function render(){
+  const serial=++currentRequest;
   const fragment=location.hash;
-  const token=fragment.startsWith("#g=")?fragment.slice(3)||"invalid":"";
-  root.render(fragment==="#classic"?<Game/>:<Quest key={token} token={token}/>);
+  if(fragment==="#classic"){root.render(<Game/>);return}
+  let token="";
+  if(fragment){
+    root.render(<div className="world quest"><main><p role="status">Открываю ссылку…</p></main></div>);
+    try{
+      token=fragment.startsWith("#g=")?fragment.slice(3):await expandLink(fragment.slice(1));
+      if(!/^[0-9a-f]{112}$/.test(token))throw new Error("Invalid gift");
+    }catch{
+      if(serial===currentRequest)root.render(<div className="world quest"><main>
+        <h1 className="long">Проверь ссылку</h1>
+        <p className="riddle">Проверь символы после #. В короткой ссылке три группы по четыре символа. Дефисы можно пропустить.</p>
+      </main></div>);
+      return;
+    }
+  }
+  if(serial===currentRequest)root.render(<Quest key={token} token={token}/>);
 }
 render();
 window.addEventListener("hashchange",render);

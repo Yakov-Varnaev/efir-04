@@ -1,0 +1,2 @@
+// Encrypted fragment only. The passphrase stays in the private URL.
+export const envelope="ae2a948c448ceb588552e169161c4ec1792b7d0ad0c975c81c84574201f69a702ecfac822f037aa2fc19257e79e8055082e51b0ea37499c1c254ac9b8b11be67943f13e2c64de0ce07369519f9bf0b79965e771f18437f849500dd71ab19451cde46a084";

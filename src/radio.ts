@@ -57,3 +57,18 @@ export async function request({action,log,token,channel,answer}:Command):Promise
     throw new Error("Шифр не совпал. Проверь порядок букв или открой подсказку.");
   return {answer:step===2?value.slice(0,8)+" "+value.slice(8):value};
 }
+
+import {envelope} from "./envelope";
+
+export async function expandLink(fragment:string) {
+  const spelling=fragment.toLowerCase().replaceAll("-","");
+  if(!/^[a-z0-9]{12}$/.test(spelling))throw new Error("Invalid length");
+  const data=bytes(envelope);
+  const input=await crypto.subtle.importKey("raw",encode(spelling),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey(
+    {name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:data.slice(0,16)},
+    input,{name:"AES-GCM",length:256},false,["decrypt"]
+  );
+  const opened=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(16,28)},key,data.slice(28));
+  return Array.from(new Uint8Array(opened),n=>n.toString(16).padStart(2,"0")).join("");
+}
