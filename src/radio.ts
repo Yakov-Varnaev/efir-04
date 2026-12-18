@@ -21,8 +21,8 @@ async function openGift(token:string, log:Entry[]) {
 export async function reveal(token:string,log:string[]) {
   if(!token)return "DEMO-ONLY-0000";
   if(!/^[a-f0-9]{112}$/.test(token))throw new Error("Ссылка неполная. Открой исходное сообщение с подарком.");
-  const wrapped=bytes("8e54bc74e1a8ce6562cbb5b6e0859eda31b1c94982b5d1b3924675da8bb8a57c3ddb9fb8798587fc1f72a0263fae660848e0fa663b0b6cde5adf7b21");
-  const key=await crypto.subtle.importKey("raw",await digest("efir04/mix/"+log.join("/")),"AES-GCM",false,["decrypt"]);
+  const wrapped=bytes("8e3d99c2ef7b92864a5d92bd08927db31a1dee942762aaa125332009b8d63388974cfef4ae0e001eaefd4bfaf31aa63e0d3ceffbce9f8fa7ff6e97c8");
+  const key=await crypto.subtle.importKey("raw",await digest("efir04/audio/"+log.join("/")),"AES-GCM",false,["decrypt"]);
   const seed=await crypto.subtle.decrypt({name:"AES-GCM",iv:wrapped.slice(0,12)},key,wrapped.slice(12));
   return decrypt(bytes(token),new Uint8Array(seed));
 }
