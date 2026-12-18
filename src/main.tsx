@@ -15,7 +15,7 @@ function Dialog({title,children,close}:{title:string,children:ReactNode,close:()
 }
 
 import {Music,Morse,Lock} from "./puzzles";
-import {reveal,expandLink} from "./radio";
+import {reveal,expandLink,progressId} from "./radio";
 
 const stages=[
   {title:"Подбери мелодию",task:"Послушай запись и повтори шесть нот на клавишах в том же порядке.",
@@ -28,8 +28,8 @@ const stages=[
 function record(i:number,value:string){
   return i===1?value:value.split("").join(" ");
 }
-function Quest({token}:{token:string}){
-  const slot="efir04:audio:"+(token.slice(0,32)||"demo");
+function Quest({token,id}:{token:string;id:string}){
+  const slot="efir04:audio:"+id;
   const [log,setLog]=useState<string[]>(()=>{
     try{
       const saved=JSON.parse(localStorage.getItem(slot)||"[]");
@@ -130,17 +130,20 @@ async function render(){
   if(fragment){
     root.render(<div className="world quest"><main><p role="status">Открываю ссылку…</p></main></div>);
     try{
-      token=fragment.startsWith("#g=")?fragment.slice(3):await expandLink(fragment.slice(1));
-      if(!/^[0-9a-f]{112}$/.test(token))throw new Error("Invalid gift");
+      if(fragment.startsWith("#g=")){
+        token=fragment.slice(3);
+        if(!/^[0-9a-f]{112}$/.test(token))throw new Error("Invalid gift");
+      }else token=await expandLink(fragment.slice(1));
     }catch{
       if(serial===currentRequest)root.render(<div className="world quest"><main>
         <h1 className="long">Проверь ссылку</h1>
-        <p className="riddle">Проверь символы после #. В короткой ссылке три группы по четыре символа. Дефисы можно пропустить.</p>
+        <p className="riddle">Проверь символы после #. В новой ссылке три группы по пять символов, в прежней — по четыре. Дефисы можно пропустить.</p>
       </main></div>);
       return;
     }
   }
-  if(serial===currentRequest)root.render(<Quest key={token} token={token}/>);
+  const id=await progressId(token);
+  if(serial===currentRequest)root.render(<Quest key={id} id={id} token={token}/>);
 }
 render();
 window.addEventListener("hashchange",render);

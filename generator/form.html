@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Эфир 04 · Создать подарок</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#312a6f,#101432);color:#f8f6ff;font:17px/1.5 system-ui;margin:0;min-height:100svh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,540px);min-width:0}small{color:#ffc398;font:bold 16px monospace;letter-spacing:2px}h1{margin:10px 0 18px;font-size:clamp(25px,6vw,36px)}
+p{color:#ceceef}button,input,textarea{width:100%;border-radius:9px;padding:14px;font:inherit}
+button{cursor:pointer;border:0;background:#ffb483;color:#161634;font-weight:700;box-shadow:0 4px #bd675e}
+input,textarea{background:#0e122c;border:1px solid #74729d;color:#8affdf;display:block;margin:8px 0 20px;min-width:0;font:17px/1.45 monospace}
+label{display:block;font-weight:650}#status{color:#ffcca4}textarea{overflow-wrap:anywhere;resize:vertical;font-size:15px}
+#suffix{font:bold clamp(18px,5.1vw,26px) monospace;letter-spacing:.04em;color:#8affdf}
+#again{background:none;color:#ffcca4;box-shadow:none;border:1px solid #82739c}
+#status:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+<small>ЭФИР 04 &nbsp; ▰ ▰ ▰ ▰</small>
+<h1>Создать подарок</h1>
+<form autocomplete="off">
+<p>Введи код PSN, чтобы получить короткую ссылку на игру. Форма работает без интернета. Сам файл оставь у себя.</p>
+<label>Код пополнения PSN
+<input id="voucher" type="password" required maxlength="18" placeholder="XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"></label>
+<p>Проверь символы и регион карты. Форма проверяет только формат кода.</p>
+<button>Создать ссылку</button>
+</form>
+<p id="status" role="status"></p>
+<section hidden>
+<label>Персональная ссылка<textarea id="link" readonly rows="3" spellcheck="false"></textarea></label>
+<button type="button" id="copy">Скопировать ссылку</button>
+<p>Для записи от руки</p>
+<div>yakov-varnaev.github.io/efir-04/</div>
+<strong id="suffix"></strong>
+<p>Запиши обе части подряд, включая знак #. Регистр букв после # и дефисы не важны.</p>
+<p>Передай ссылку только получателю. Любой, кто получит её и решит головоломку, сможет увидеть код.</p>
+<button type="button" id="again">Создать ещё одну ссылку</button>
+</section>
+</main>
+<script>__INLINE_SCRIPT__</script>
+</body>
+</html>
