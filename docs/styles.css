@@ -156,3 +156,131 @@ dialog input{width:100%;margin:8px 0}
 }
 .cipher .dots{white-space:nowrap;letter-spacing:0}
 @media(min-width:701px){.cipher .dots{font-size:1.95rem}}
+
+/* Специальный эфир */
+.quest main{padding-block:10px 18px}
+.quest header{padding-block:clamp(17px,3vh,34px)}
+.quest footer{padding-block:10px 20px}
+.quest .radio{margin-top:clamp(20px,3vh,32px);padding-block:26px 30px}
+.quest h1{margin:17px 0 12px}
+.quest .riddle{max-width:650px;font-size:1.11rem}
+.quest .help{margin-top:32px}
+.quest .entry{margin-top:22px}
+.quest .entry svg{flex-shrink:0}
+.quest .controls{margin-top:18px}
+.journal li{padding:9px 0}
+.journal b{display:block;font-size:.94rem;font-weight:550}
+.journal svg{margin-left:auto}
+.console{padding:16px 22px}
+.screenrow,.listen,.record,.piano,.line,.counter,.recipe div,.plant .screenrow span{display:flex;align-items:center}
+.screenrow,.recipe div{justify-content:space-between}
+.listen,.scoreToggle{font-size:.94rem;gap:7px;height:34px}
+.listen{background:var(--mint);color:#112a3b;padding:0 13px;border-radius:5px}
+.scoreToggle{color:#ceede6;padding:0 8px;box-shadow:inset 0 0 0 1px #74999c;border-radius:5px;gap:6px}
+.scoreToggle[aria-pressed=true]{color:var(--mint)}
+.staff{display:flex;background:linear-gradient(0deg,#61cdc22e 1px,transparent 1px) center/100% 13%,linear-gradient(90deg,#61cdc214 1px,transparent 1px) center/5% 100%;height:clamp(108px,15vh,145px);margin:14px 0}
+.beat{position:relative;margin:0 2px}
+.beat span{position:absolute;inset-inline:0;display:grid;place-items:center;background:#73f3d1;box-shadow:0 0 9px #3bf9da50,inset 0 -3px #3ac4aa;font-size:.82rem;line-height:1;font-weight:800;color:#132840;min-height:12%;border-radius:2px}
+.beat.current{background:#ffa87a24;outline:1px solid #ffb99177}
+.beat.current span{background:#ffc497;box-shadow:0 0 12px #ff965a}
+.record{gap:9px;justify-content:center}
+.record b{display:grid;place-items:center;font:1.1rem var(--pixel);padding-top:3px;background:#0c1b30;border:1px solid #396271;width:43px;height:37px;border-radius:4px}
+.piano{display:grid;grid-template-columns:repeat(7,1fr);background:#1f203c;border:4px solid #1f203c;border-radius:9px;gap:3px;box-shadow:0 2px #b6b4cc;margin-top:15px;position:relative}
+.piano button{position:relative;display:flex;flex-direction:column;background:linear-gradient(#dddfef,#fff5e5);color:#484964;font-size:.8rem;gap:0;justify-content:flex-end;height:clamp(90px,12vh,112px);padding:0 0 7px;border-radius:3px 3px 5px 5px;box-shadow:inset 0 -5px #aaa8bd}
+.piano button:not(:nth-child(3)):not(:last-child):after{position:absolute;content:"";width:48%;height:49%;background:linear-gradient(#131427,#373851);border:2px solid #11112a;border-top:none;box-shadow:inset 0 -5px #20223b,0 3px 1px #2423393d;top:0;left:77%;border-radius:0 0 4px 4px;z-index:2;pointer-events:none}
+.piano button b{font-size:1.05rem;color:#1e2240}
+.piano button:active:not(:disabled){background:var(--peach);box-shadow:inset 0 -2px #d37559}
+.piano button:hover:not(:disabled){filter:none;background:#bef6e8}
+.piano button:disabled{opacity:.85}
+.piano button:focus-visible{outline-offset:-3px;outline-color:#e98363}
+.step1 .radio{max-width:448px;padding:22px 29px 26px}
+.chessDisplay{padding:11px 11px 6px}
+.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;border:2px solid #11243b}
+.board button{position:relative;border-radius:0;aspect-ratio:1}
+.board .light{background:#d2eee2;color:#476371}
+.board .dark{background:#567e92;color:#ddf5ea}
+.board .last{background:#9baca8}
+.board .selected{background:var(--peach)}
+.board button.legal:after{position:absolute;content:"";width:25%;height:25%;border-radius:50%;background:#164650a6;box-shadow:0 0 0 2px #86ffe5b3}
+.board button.legal:has(svg):after{width:85%;height:85%;background:transparent;box-shadow:0 0 0 2px #f98952}
+.board svg{position:absolute;width:82%;height:82%;stroke-width:1.5;filter:drop-shadow(0 1px 1px #11123052)}
+.board .w{fill:#fff6eb;stroke:#292740}
+.board .b{fill:#24233d;stroke:#14142b}
+.board small{position:absolute;top:0;left:2px;font:bold .69rem Onest;text-shadow:none}
+.board .file{top:auto;left:auto;bottom:0;right:2px}
+.board button:focus-visible{outline-offset:-3px}
+.turn{margin:9px 0 3px;font-size:.97rem}
+.step1 .controls{justify-content:center;margin-top:13px}
+.step1 .controls button{font-size:.95rem;width:100%;height:43px}
+.plant{padding:15px 19px}
+.plant .screenrow{margin-bottom:7px}
+.plant .screenrow span{gap:7px;font-size:.95rem}
+.plant .screenrow span:last-child{color:#ffc492}
+.line{gap:13px;border-top:1px solid #82e0df40;padding:9px 0}
+.line>svg{color:#ffbf93}
+.item{text-align:left;line-height:1.3;color:#f2fbff;font-weight:650}
+.item small{display:block;color:#b5d4d7;font-size:.83rem;font-weight:450}
+.counter{gap:12px;margin-left:auto}
+.counter b{min-width:22px;font:1rem var(--pixel)}
+.line button{width:39px;height:37px;border:1px solid #56868e;background:#203e51;border-radius:5px}
+.line .boost{color:#ffbf93;border-color:#fbba817a;background:#392e38}
+.boost[aria-pressed=true]{background:#ffb081;color:#1c2540;box-shadow:0 0 10px #ffac753d}
+.line button:disabled{opacity:.37}
+.belt{height:9px;background:repeating-linear-gradient(115deg,#eea776 0 8px,#1b293e 8px 16px);margin:5px 0 13px}
+.recipe{color:#e2eafb;text-align:left;font-size:.94rem}
+.recipe b{color:var(--mint);font-weight:500;text-align:right}
+.recipe div{gap:10px;padding:2px 0}
+@media(max-height:840px) and (min-width:701px){
+ .quest header{padding-block:14px}.quest footer{padding-block:6px 12px}
+ .quest h1{font-size:1.8rem;margin:11px 0}
+ .quest .riddle{font-size:1rem}
+ .quest .radio{margin-top:18px}
+ .quest .help{height:39px;margin-top:27px}
+ .step1 .radio{max-width:395px}
+ .staff{height:105px}.piano button{height:87px}
+}
+@media(max-width:700px){
+ .quest h1.long{font-size:clamp(1rem,5.3vw,1.62rem)}
+ .quest .riddle{font-size:1rem}
+ .quest .radio{padding:23px 14px 25px}
+ .console,.plant{padding:12px}
+ .record{gap:6px}.record b{width:14%;height:32px;font-size:.91rem}
+ .staff{height:106px}.beat{margin:0 1px}.beat span{font-size:.71rem;min-height:13%}
+ .piano{gap:2px}
+ .piano button{height:88px;font-size:.76rem}
+ .piano button:not(:nth-child(3)):not(:last-child):after{height:45%}
+ .line{gap:7px}.line>svg{display:none}
+ .counter{gap:5px}
+ .counter b{min-width:18px;font-size:.88rem}
+ .item{font-size:.94rem}.item small{font-size:.8rem}
+ .recipe{font-size:.85rem}
+ .line button{width:36px;height:36px}
+ .listen,.scoreToggle,.plant .screenrow span{font-size:.86rem}
+ .board small{font-size:.6rem}.turn{font-size:.9rem}
+ .step1 .radio{padding-inline:12px}.chessDisplay{padding:5px}
+}
+@media(max-width:370px){
+ .plant,.console{padding:10px 7px}
+ .line button{width:31px}
+ .recipe{font-size:.78rem}
+ .item{font-size:.83rem}
+ .line{gap:4px}.counter{gap:2px}
+}
+@media(min-width:701px) and (max-height:960px){
+ .quest header{padding-block:16px}
+ .quest footer{padding-block:4px 10px}
+ .quest main{padding-block:5px 10px}
+ .quest h1{margin:15px 0 9px}
+ .quest .help{margin-top:28px}
+ .quest .radio{margin-top:20px}
+ .staff{height:clamp(100px,13vh,126px)}
+ .step0 .radio{padding-block:24px 28px}
+ .piano button{height:clamp(88px,11vh,101px)}
+}
+@media(max-width:700px){
+ .quest header{padding-block:15px}
+ .quest main{padding-block:13px}
+ .quest .radio{margin-top:18px}
+ .quest .help{margin-top:28px}
+ .quest footer{padding-block:5px 13px}
+}

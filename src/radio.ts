@@ -14,6 +14,20 @@ async function openGift(token:string, log:Entry[]) {
   const data = bytes(token);
   const solution = log.map(row => row.channel+":"+clean(row.answer)).join("/");
   const seed = await digest("efir04/v1/"+solution);
+  return decrypt(data,seed);
+}
+
+// Existing gift links use the first edition's seed. Unlock it with the new journal.
+export async function reveal(token:string,log:string[]) {
+  if(!token)return "DEMO-ONLY-0000";
+  if(!/^[a-f0-9]{112}$/.test(token))throw new Error("Ссылка неполная. Открой исходное сообщение с подарком.");
+  const wrapped=bytes("8e54bc74e1a8ce6562cbb5b6e0859eda31b1c94982b5d1b3924675da8bb8a57c3ddb9fb8798587fc1f72a0263fae660848e0fa663b0b6cde5adf7b21");
+  const key=await crypto.subtle.importKey("raw",await digest("efir04/mix/"+log.join("/")),"AES-GCM",false,["decrypt"]);
+  const seed=await crypto.subtle.decrypt({name:"AES-GCM",iv:wrapped.slice(0,12)},key,wrapped.slice(12));
+  return decrypt(bytes(token),new Uint8Array(seed));
+}
+
+async function decrypt(data:Uint8Array<ArrayBuffer>,seed:Uint8Array<ArrayBuffer>) {
   const base = await crypto.subtle.importKey("raw",seed,"PBKDF2",false,["deriveKey"]);
   const key = await crypto.subtle.deriveKey(
     {name:"PBKDF2",salt:data.slice(0,16),iterations:600000,hash:"SHA-256"},
